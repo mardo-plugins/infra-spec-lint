@@ -1,0 +1,21 @@
+{
+  "api": 1,
+  "id": "mardo.infra-spec-lint",
+  "name": "Infra Spec Lint",
+  "description": "Check Docker builds, Compose services, Kubernetes workloads and GitHub Actions dependencies offline. Jump to issues and export layered SVG diagrams from specs and runbooks.",
+  "version": "0.9.0",
+  "minMardo": "1.2.8",
+  "main": "main.js",
+  "scope": "editor",
+  "documents": ["Dockerfile", "Dockerfile.*", "*.dockerfile", "*.Dockerfile", "*.yml", "*.yaml", "*.md", "*.markdown"],
+  "permissions": ["clipboard"],
+  "commands": [
+    {"id": "diagram", "title": "Infra · Inspect topology at cursor"},
+    {"id": "issues", "title": "Infra · Jump to finding"},
+    {"id": "copy", "title": "Infra · Copy topology as SVG"}
+  ],
+  "settings": [
+    {"id": "hardening", "title": "Check health checks, credentials and exposed ports in Docker, Compose and Actions", "type": "boolean", "default": true},
+    {"id": "theme", "title": "Diagram theme", "type": "choice", "choices": ["light", "dark"], "default": "light"}
+  ]
+}

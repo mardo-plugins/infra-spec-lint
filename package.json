@@ -1,0 +1,13 @@
+{
+  "name": "mardo.infra-spec-lint",
+  "version": "0.9.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "test": "node test/run.mjs && node test/property.test.mjs && node test/edge-cases.test.mjs && node test/workflow-parity.test.mjs && node test/critic-torture.test.mjs",
+    "test:xml": "node test/xml.mjs",
+    "test:jsc": "jsc=/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc && for suite in test/run.mjs test/*.test.mjs; do \"$jsc\" --watchdog=5000 -m \"$suite\" || exit 1; done"
+  }
+}
